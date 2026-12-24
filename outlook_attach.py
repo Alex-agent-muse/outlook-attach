@@ -149,7 +149,7 @@ def cmd_accounts(args):
 
 def attachments(token, message_id):
     mid = urllib.parse.quote(message_id, safe="")
-    items, url = [], f"/me/messages/{mid}/attachments?$select=id,name,contentType,size,isInline,@odata.type"
+    items, url = [], f"/me/messages/{mid}/attachments?$select=id,name,contentType,size,isInline"
     while url:
         page = graph("GET", url, token)
         items += page.get("value", [])
