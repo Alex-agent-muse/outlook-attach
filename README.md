@@ -40,13 +40,14 @@ Login uses the OAuth 2.0 device-code flow against
 work/school accounts work. Scopes: `Mail.ReadWrite`, `Mail.Send`,
 `offline_access`, `User.Read`. No password ever touches this tool.
 
-Out of the box it uses a well-known public Microsoft first-party client id
-(Microsoft Graph Command Line Tools) so you can validate the flow immediately.
-**For production use, register your own Azure app** — a borrowed client id can
-be restricted by Microsoft at any time, and consent screens will show that
-app's name instead of yours.
+Out of the box it uses the `outlook-attach` app registered in Microsoft
+Entra ID (client id `a4bf8a0d-830c-4e7a-8620-5bfc11e5db9e`, multi-tenant +
+personal Microsoft accounts, public client flows enabled). Note: the
+publisher is not yet verified, so some work/school tenants may block user
+consent; personal accounts are unaffected. You can also register your own
+Azure app and point the tool at it (below).
 
-### Register your own Azure app (free, ~5 minutes)
+### Register your own Azure app (optional)
 
 1. Go to [portal.azure.com](https://portal.azure.com) → **Microsoft Entra ID**
    → **App registrations** → **New registration**.

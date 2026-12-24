@@ -2,13 +2,13 @@
 """outlook-attach: download Outlook attachments and forward mail via Microsoft Graph.
 
 Stdlib only. OAuth device-code flow; token cache at ~/.config/outlook-attach/tokens.json (0600).
-Client id: env OUTLOOK_ATTACH_CLIENT_ID, else config file, else a public Microsoft
-first-party client id (validation only — register your own Azure app for production, see README).
+Client id: env OUTLOOK_ATTACH_CLIENT_ID, else config file, else the outlook-attach
+app registered in Microsoft Entra ID (multi-tenant + personal Microsoft accounts).
 """
 import argparse, base64, json, os, sys, time, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 
-DEFAULT_CLIENT_ID = "14d82eec-204b-4c2f-b7e8-296a70dab67e"  # Microsoft Graph Command Line Tools (public)
+DEFAULT_CLIENT_ID = "a4bf8a0d-830c-4e7a-8620-5bfc11e5db9e"  # outlook-attach (Entra ID app registration)
 TENANT = os.environ.get("OUTLOOK_ATTACH_TENANT", "common")
 SCOPES = "https://graph.microsoft.com/Mail.ReadWrite https://graph.microsoft.com/Mail.Send offline_access User.Read"
 GRAPH = "https://graph.microsoft.com/v1.0"
@@ -141,8 +141,6 @@ def cmd_login(args):
     email = me.get("mail") or me.get("userPrincipalName")
     store_token(email, tok)
     print(f"Logged in as {email}" + (f" ({me.get('displayName')})" if me.get("displayName") else ""))
-    if cid == DEFAULT_CLIENT_ID:
-        print("Note: using public validation client id. Register your own Azure app for production (see README).")
 
 def cmd_accounts(args):
     tokens = load_tokens()
