@@ -15,7 +15,7 @@ class FakeHTTP:
     def __init__(self): self.calls = []
     def __call__(self, method, url, data=None, headers=None, raw=False):
         self.calls.append((method, url, data))
-        if url.endswith("/attachments?$select=id,name,contentType,size,isInline,@odata.type"):
+        if url.endswith("/attachments?$select=id,name,contentType,size,isInline"):
             return {"value": ATT}
         if url.endswith("/attachments/A1/$value"):
             return b"%PDF!"
